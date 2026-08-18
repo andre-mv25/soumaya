@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: soumaya
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
